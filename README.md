@@ -9,30 +9,32 @@ An educational machine learning project comparing XGBoost, Random Forest, and De
 
 ```mermaid
 flowchart TD
-  N1["Heart dataset"]
-  N2["Training and holdout split"]
-  N3["Preprocessing and feature selection"]
-  N4["Classifier comparison"]
-  N5["Saved local artifacts"]
-  N6["Held-out metrics"]
-  N7["Streamlit input"]
-  N8["Saved preprocessing and selector"]
-  N9["Selected classifier"]
-  N10["Prediction"]
+  N1["Heart disease dataset"]
+  N2["Split development rows from the held-out test set"]
+  N3["Fit preprocessing and Random Forest feature selection"]
+  N4["Compare XGBoost, Random Forest, and Decision Tree"]
+  N5["Evaluate trained classifiers on the held-out rows"]
+  N6["Reserve test rows for evaluation"]
+  N7["Save matching local preprocessing and model artifacts"]
+  N8["Enter patient features in Streamlit"]
+  N9["Apply the saved preprocessing and feature selector"]
+  N10["Score with the selected classifier"]
+  N11["Display the prediction and offer CSV download"]
   N1 --> N2
   N2 --> N3
   N3 --> N4
   N4 --> N5
   N2 --> N6
-  N4 --> N6
-  N7 --> N8
+  N6 --> N5
+  N4 --> N7
   N8 --> N9
   N9 --> N10
-  N5 --> N8
-  N5 --> N9
+  N10 --> N11
+  N7 --> N9
+  N7 --> N10
 ```
 
-The Streamlit interface reuses the transformations and classifiers from a matching training run. The repository requires local model artifacts.
+The supplied training workflow treats zero blood pressure and cholesterol values as missing, imputes numeric values, encodes categories, scales numeric inputs, and selects features. The MLflow training function receives already transformed features. The Streamlit app requires the preprocessor, selector, and classifier artifacts from the same training run. The results are for an educational demonstration.
 
 ## Included files
 
