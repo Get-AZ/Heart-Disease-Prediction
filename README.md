@@ -7,25 +7,7 @@ An educational machine learning project comparing XGBoost, Random Forest, and De
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Prepare the heart disease dataset**
-The workflow separates development rows from a held-out test set.`"]
-  N2["`**Learn transformations and select features**
-Development data supplies imputation values, feature transformations, and Random Forest feature selection.`"]
-  N3["`**Compare classifiers and evaluate them**
-XGBoost, Random Forest, and Decision Tree produce held-out reports. The fitted artifacts are saved locally.`"]
-  N4["`**Enter features in Streamlit**
-The form collects a new record for the selected classifier.`"]
-  N5["`**Apply the saved training artifacts**
-The app transforms the record with the matching preprocessor and selector, then runs the classifier.`"]
-  N6["`**Display the prediction**
-Streamlit shows the result and offers a CSV download.`"]
-  N1 --> N2
-  N2 --> N3
-  N4 --> N5
-  N5 --> N6
-```
+![Heart Disease Prediction system architecture](docs/readme-system-architecture.svg)
 
 The supplied training workflow treats zero blood pressure and cholesterol values as missing, imputes numeric values, encodes categories, scales numeric inputs, and selects features. The MLflow training function receives already transformed features. The Streamlit app requires the preprocessor, selector, and classifier artifacts from the same training run. The results are for an educational demonstration.
 
