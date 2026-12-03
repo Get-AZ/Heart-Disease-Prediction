@@ -8,6 +8,10 @@ on:
   push:
     branches:
       - 'main'
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/main_heart-dieases-pridiction.yml'
   workflow_dispatch:
 
 jobs:
