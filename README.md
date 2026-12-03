@@ -9,29 +9,22 @@ An educational machine learning project comparing XGBoost, Random Forest, and De
 
 ```mermaid
 flowchart TD
-  N1["Heart disease dataset"]
-  N2["Split development rows from the held-out test set"]
-  N3["Fit preprocessing and Random Forest feature selection"]
-  N4["Compare XGBoost, Random Forest, and Decision Tree"]
-  N5["Evaluate trained classifiers on the held-out rows"]
-  N6["Reserve test rows for evaluation"]
-  N7["Save matching local preprocessing and model artifacts"]
-  N8["Enter patient features in Streamlit"]
-  N9["Apply the saved preprocessing and feature selector"]
-  N10["Score with the selected classifier"]
-  N11["Display the prediction and offer CSV download"]
+  N1["`**Prepare the heart disease dataset**
+The workflow separates development rows from a held-out test set.`"]
+  N2["`**Learn transformations and select features**
+Development data supplies imputation values, feature transformations, and Random Forest feature selection.`"]
+  N3["`**Compare classifiers and evaluate them**
+XGBoost, Random Forest, and Decision Tree produce held-out reports. The fitted artifacts are saved locally.`"]
+  N4["`**Enter features in Streamlit**
+The form collects a new record for the selected classifier.`"]
+  N5["`**Apply the saved training artifacts**
+The app transforms the record with the matching preprocessor and selector, then runs the classifier.`"]
+  N6["`**Display the prediction**
+Streamlit shows the result and offers a CSV download.`"]
   N1 --> N2
   N2 --> N3
-  N3 --> N4
   N4 --> N5
-  N2 --> N6
-  N6 --> N5
-  N4 --> N7
-  N8 --> N9
-  N9 --> N10
-  N10 --> N11
-  N7 --> N9
-  N7 --> N10
+  N5 --> N6
 ```
 
 The supplied training workflow treats zero blood pressure and cholesterol values as missing, imputes numeric values, encodes categories, scales numeric inputs, and selects features. The MLflow training function receives already transformed features. The Streamlit app requires the preprocessor, selector, and classifier artifacts from the same training run. The results are for an educational demonstration.
